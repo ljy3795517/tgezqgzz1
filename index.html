@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FAF7EF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="秋果1983">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <title>《秋果》—— 一九八三年十一月汇编</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', '"Songti SC"', 'SimSun', 'serif'],
+                        sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: {
+                            bg: '#EAE3D2',
+                            sheet: '#F6F1E3',
+                            light: '#FAF7EF',
+                            dark: '#DFD5BE',
+                            ink: '#26231F',
+                            muted: '#6E6659',
+                            blue: '#1E4E79',
+                            red: '#B83B3B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+                /* 移动端 PWA 适配与安全区支持 */
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            overscroll-behavior-y: contain;
+        }
+
+        @media (max-width: 640px) {
+            .a4-sheet {
+                min-height: calc(100vh - 140px);
+            }
+        }
+
+        /* 统一 A4 复古油印纸张质感与线装订效果 */
+        .a4-sheet {
+            background-color: #F6F1E3;
+            background-image:
+                radial-gradient(rgba(139, 118, 86, 0.06) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(226, 215, 191, 0.25) 100%);
+            background-size: 18px 18px, 100% 100%;
+            box-shadow:
+                0 1px 3px rgba(38, 35, 31, 0.08),
+                0 12px 32px rgba(38, 35, 31, 0.12),
+                inset 0 0 40px rgba(205, 190, 160, 0.22);
+            border: 1px solid #D5C9B1;
+            min-height: 278mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* 封面红线网纹圆点装饰 */
+        .cover-dot {
+            background-image:
+                repeating-linear-gradient(0deg, rgba(184, 59, 59, 0.45) 0px, rgba(184, 59, 59, 0.45) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(184, 59, 59, 0.45) 0px, rgba(184, 59, 59, 0.45) 1px, transparent 1px, transparent 3px);
+            background-color: rgba(184, 59, 59, 0.14);
+            border: 1px solid rgba(184, 59, 59, 0.35);
+        }
+
+        /* 左侧三孔线装订孔 */
+        .binding-holes {
+            background-image: radial-gradient(circle, #5C5346 2.5px, transparent 3px);
+            background-size: 100% 33.33%;
+            background-position: center;
+        }
+
+        /* 目录虚线引导线 */
+        .toc-dots {
+            border-bottom: 1.5px dotted #8C8272;
+            flex: 1;
+            margin: 0 12px;
+            position: relative;
+            top: -5px;
+        }
+
+        /* 可编辑正文区域聚焦微光 */
+        [contenteditable="true"]:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.55);
+            border-radius: 6px;
+            box-shadow: 0 0 0 2px rgba(30, 78, 121, 0.18);
+        }
+
+        /* 隐藏滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE3D2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5B89E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A89A7E;
+        }
+    </style>
+</head>
+<body class="bg-paper-bg text-paper-ink font-serif min-h-screen flex flex-col selection:bg-paper-blue/20 selection:text-paper-blue">
+
+    <!-- 顶部极简导航条 -->
+    <header class="sticky top-0 z-40 bg-paper-light/95 backdrop-blur border-b border-paper-dark shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5 cursor-pointer" onclick="navigateTo('cover')">
+                <span class="w-3 h-3 rounded-full bg-paper-red inline-block"></span>
+                <span class="font-bold text-lg tracking-widest text-paper-blue">秋果</span>
+                <span class="hidden sm:inline text-xs text-paper-muted font-sans border-l border-stone-300 pl-2.5">一九八三年十一月汇编 · 珍藏数字版</span>
+            </div>
+
+            <nav class="flex items-center space-x-1.5 sm:space-x-2 font-sans text-xs sm:text-sm">
+                <button id="btn-install-pwa" onclick="triggerPwaInstall()" class="hidden px-2.5 py-1.5 rounded-lg bg-paper-red/10 text-paper-red border border-paper-red/30 font-medium text-xs transition hover:bg-paper-red/20">
+                    安装到桌面
+                </button>
+                <button id="nav-cover" onclick="navigateTo('cover')" class="px-3 py-1.5 rounded-lg font-medium transition">
+                    封面
+                </button>
+                <button id="nav-toc" onclick="navigateTo('toc')" class="px-3 py-1.5 rounded-lg font-medium transition">
+                    目录
+                </button>
+                <button id="nav-reader" onclick="navigateTo('reader')" class="px-3 py-1.5 rounded-lg font-medium transition">
+                    正文阅读
+                </button>
+                <button id="nav-postscript" onclick="navigateTo('postscript')" class="px-3 py-1.5 rounded-lg font-medium transition">
+                    后记
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容舞台 -->
+    <main class="flex-1 py-6 sm:py-10 px-3 sm:px-6">
+
+        <!-- ==================== 1. 封面视图 ==================== -->
+        <section id="view-cover" class="max-w-3xl mx-auto transition-opacity duration-300">
+            <div class="a4-sheet rounded-lg p-8 sm:p-16 pl-12 sm:pl-20 overflow-hidden">
+                <!-- 左侧装订线与三孔 -->
+                <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-1.5 binding-holes opacity-75 pointer-events-none"></div>
+                <div class="absolute left-8 sm:left-11 top-0 bottom-0 w-[1px] bg-stone-400/45 pointer-events-none"></div>
+
+                <!-- 复古红线与果实圆点装饰 -->
+                <div class="relative flex-1 flex flex-col justify-between">
+                    <!-- 装饰垂直红线 -->
+                    <div class="absolute inset-0 pointer-events-none opacity-45">
+                        <div class="w-[1px] h-full bg-paper-red/60 absolute left-[12%]"></div>
+                        <div class="w-[1px] h-full bg-paper-red/60 absolute left-[24%]"></div>
+                        <div class="w-[1px] h-full bg-paper-red/60 absolute left-[38%]"></div>
+                        <div class="w-[1px] h-full bg-paper-red/60 absolute left-[56%]"></div>
+                        <div class="w-[1px] h-full bg-paper-red/60 absolute left-[72%]"></div>
+                    </div>
+
+                    <!-- 错落红点果实 -->
+                    <div class="cover-dot w-16 h-16 sm:w-20 sm:h-20 rounded-full absolute top-4 left-[8%]"></div>
+                    <div class="cover-dot w-14 h-14 sm:w-16 sm:h-16 rounded-full absolute top-24 left-[34%]"></div>
+                    <div class="cover-dot w-20 h-20 sm:w-24 sm:h-24 rounded-full absolute top-52 left-[18%]"></div>
+                    <div class="cover-dot w-14 h-14 sm:w-18 sm:h-18 rounded-full absolute top-64 left-[33%]"></div>
+                    <div class="cover-dot w-16 h-16 sm:w-20 sm:h-20 rounded-full absolute top-40 right-[26%]"></div>
+
+                    <!-- 右侧空心刊名与出版说明 -->
+                    <div class="relative z-10 flex flex-col items-end pt-6 sm:pt-10 pr-2 sm:pr-6">
+                        <div class="text-right select-none">
+                            <h1 class="text-6xl sm:text-8xl font-bold tracking-[0.2em] text-transparent"
+                                style="-webkit-text-stroke: 2.2px #1E4E79; text-shadow: 3px 3px 0px rgba(30, 78, 121, 0.12);">
+                                秋<br><span class="mt-4 inline-block">果</span>
+                            </h1>
+                        </div>
+                        <div class="mt-8 text-right space-y-1.5 text-stone-700">
+                            <p class="text-sm sm:text-base font-medium tracking-widest">“一分钟散文”竞品纪念册</p>
+                            <p class="text-xs sm:text-sm text-paper-muted">语文组 · 一九八三年十一月汇编</p>
+                        </div>
+                    </div>
+
+                    <!-- 底部操作区与手绘圆果线稿 -->
+                    <div class="relative z-10 mt-auto pt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex flex-wrap items-center gap-3 font-sans">
+                            <button onclick="navigateTo('toc')" class="px-6 py-3 rounded-xl bg-paper-blue hover:bg-paper-blue/90 text-white font-medium text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center space-x-2">
+                                <span>翻开目录</span>
+                                <span>→</span>
+                            </button>
+                            <button onclick="openArticleByIndex(0)" class="px-5 py-3 rounded-xl bg-paper-light hover:bg-white text-paper-ink border border-stone-300 font-medium text-sm sm:text-base shadow-sm transition">
+                                从《序》开始读
+                            </button>
+                        </div>
+
+                        <!-- 右下角简笔线描果实装饰 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 目录视图 ==================== -->
+        <section id="view-toc" class="hidden max-w-3xl mx-auto transition-opacity duration-300">
+            <div class="a4-sheet rounded-lg p-7 sm:p-14 pl-11 sm:pl-20">
+                <!-- 左侧装订线与三孔 -->
+                <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-1.5 binding-holes opacity-75 pointer-events-none"></div>
+                <div class="absolute left-8 sm:left-11 top-0 bottom-0 w-[1px] bg-stone-400/45 pointer-events-none"></div>
+
+                <div>
+                    <!-- 目录页眉 -->
+                    <div class="text-center mb-8 sm:mb-10">
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-[0.8em] pl-[0.8em] text-transparent inline-block"
+                            style="-webkit-text-stroke: 1.5px #1E4E79;">
+                            目录
+                        </h2>
+                        <p class="text-xs text-paper-muted font-sans mt-3 tracking-widest">点击任意篇目即可阅读完整文章</p>
+                    </div>
+
+                    <!-- 目录条目列表 -->
+                    <ul id="toc-list" class="space-y-2.5 sm:space-y-3 text-base sm:text-[17px]">
+                        <!-- 由 JS 动态渲染 -->
+                    </ul>
+                </div>
+
+                <!-- 刊尾印鉴与目录页码 -->
+                <div class="mt-10 pt-5 border-t border-stone-300/80">
+                    <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-paper-muted font-sans gap-2 mb-3">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="border border-paper-red text-paper-red px-2 py-0.5 rounded font-serif">一团红火 · 八面玲珑</span>
+                            <span>插图：李丙振、李哉</span>
+                        </div>
+                        <span>共 19 篇 · 全文校勘无断页版</span>
+                    </div>
+                    <div class="text-center text-xs text-stone-600 tracking-[0.35em]">— 2 —</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 正文阅读视图（A4 模板 · 跨页无缝衔接） ==================== -->
+        <section id="view-reader" class="hidden max-w-3xl mx-auto transition-opacity duration-300">
+            <!-- 顶部翻页导航栏 -->
+            <div class="bg-paper-light rounded-xl border border-stone-300 p-3 sm:p-4 mb-5 shadow-sm flex items-center justify-between gap-2.5 font-sans">
+                <button onclick="navigateTo('toc')" class="px-3.5 py-1.5 rounded-lg bg-paper-dark/80 hover:bg-paper-dark text-stone-800 text-xs sm:text-sm font-medium transition">
+                    ← 返回目录
+                </button>
+
+                <div class="flex items-center space-x-1.5 sm:space-x-2">
+                    <button onclick="toggleEditMode()" id="btn-edit-mode" class="px-2.5 py-1.5 rounded-lg border border-stone-300 hover:bg-paper-dark/50 text-xs sm:text-sm text-stone-700 transition" title="开启后可直接在正文中批注修改">
+                        批注
+                    </button>
+                    <button onclick="prevArticle()" id="btn-prev" class="px-3.5 py-1.5 rounded-lg border border-stone-300 hover:bg-paper-dark/50 disabled:opacity-40 text-xs sm:text-sm transition">
+                        ← 上一篇
+                    </button>
+                    <button onclick="nextArticle()" id="btn-next" class="px-3.5 py-1.5 rounded-lg border border-stone-300 hover:bg-paper-dark/50 disabled:opacity-40 text-xs sm:text-sm transition">
+                        下一篇 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 单张连贯 A4 杂志正文容器 -->
+            <div id="a4-article-container">
+                <!-- 由 JS 动态渲染 -->
+            </div>
+
+            <!-- 读者留言与浏览区 -->
+            <section id="comments-section" class="mt-6 bg-paper-light rounded-xl border border-stone-300 p-5 sm:p-7 shadow-sm font-sans">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+                    <h3 class="font-serif font-bold text-base sm:text-lg text-paper-ink flex items-center space-x-2">
+                        <span class="w-1.5 h-4 bg-paper-blue rounded-full inline-block"></span>
+                        <span>读者评议与留言</span>
+                    </h3>
+                    <div class="flex items-center space-x-3">
+                        <span id="cloud-status" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">云端实时同步</span>
+                        <span id="comment-count" class="text-xs text-paper-muted">共 0 条留言</span>
+                    </div>
+                </div>
+
+                <!-- 发表留言表单 -->
+                <div class="space-y-3 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="comment-author" maxlength="20" placeholder="您的署名（选填，默认“热心读者”）"
+                            class="sm:w-1/3 px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm text-paper-ink placeholder:text-stone-400 focus:outline-none focus:border-paper-blue transition">
+                        <input type="text" id="comment-input" maxlength="300" placeholder="写下您对本篇散文的品评或读后感..."
+                            onkeydown="if(event.key==='Enter') submitComment()"
+                            class="flex-1 px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm text-paper-ink placeholder:text-stone-400 focus:outline-none focus:border-paper-blue transition">
+                        <button onclick="submitComment()"
+                            class="px-5 py-2 rounded-lg bg-paper-blue hover:bg-paper-blue/90 text-white text-sm font-medium shadow-sm transition shrink-0">
+                            发布留言
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 留言列表展示区 -->
+                <div id="comment-list" class="space-y-3">
+                    <div class="text-center py-6 text-xs sm:text-sm text-paper-muted bg-paper-sheet/50 rounded-lg border border-dashed border-stone-300">
+                        正在加载云端留言...
+                    </div>
+                </div>
+            </section>
+
+            <!-- 底部翻页快捷栏 -->
+            <div class="mt-5 flex items-center justify-between font-sans text-xs sm:text-sm">
+                <button onclick="prevArticle()" id="btn-prev-bottom" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white disabled:opacity-40 shadow-sm transition">
+                    ← 上一篇
+                </button>
+                <button onclick="navigateTo('toc')" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white shadow-sm transition">
+                    返回目录
+                </button>
+                <button onclick="nextArticle()" id="btn-next-bottom" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white disabled:opacity-40 shadow-sm transition">
+                    下一篇 →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 后记视图（A4 模板 · 缘起与留言） ==================== -->
+        <section id="view-postscript" class="hidden max-w-3xl mx-auto transition-opacity duration-300">
+            <!-- 顶部返回导航栏 -->
+            <div class="bg-paper-light rounded-xl border border-stone-300 p-3 sm:p-4 mb-5 shadow-sm flex items-center justify-between gap-2.5 font-sans">
+                <button onclick="navigateTo('toc')" class="px-3.5 py-1.5 rounded-lg bg-paper-dark/80 hover:bg-paper-dark text-stone-800 text-xs sm:text-sm font-medium transition">
+                    ← 返回目录
+                </button>
+                <span class="text-xs text-paper-muted">珍藏本缘起与感怀</span>
+            </div>
+
+            <!-- A4 纸张样式的后记正文 -->
+            <article class="a4-sheet rounded-lg p-7 sm:p-14 pl-11 sm:pl-20">
+                <!-- 左侧线装订孔与装订线 -->
+                <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-1.5 binding-holes opacity-75 pointer-events-none"></div>
+                <div class="absolute left-8 sm:left-11 top-0 bottom-0 w-[1px] bg-stone-400/45 pointer-events-none"></div>
+
+                <div>
+                    <!-- 杂志天头栏 -->
+                    <div class="flex items-center justify-between text-xs font-sans text-paper-muted border-b border-stone-300/80 pb-2.5 mb-8">
+                        <span>《秋果》· 一九八三年十一月汇编</span>
+                        <span>数字典藏版 · 缘起</span>
+                    </div>
+
+                    <!-- 篇名与副题 -->
+                    <header class="text-center mb-9">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-paper-ink tracking-[0.5em] pl-[0.5em] mb-2.5">后记</h2>
+                        <p class="text-sm sm:text-base text-paper-blue font-medium tracking-widest">《秋果》杂志的来源</p>
+                    </header>
+
+                    <!-- 后记正文内容 -->
+                    <div class="space-y-5 text-base sm:text-[17.5px] leading-[2] text-justify text-paper-ink px-1 py-1">
+                        <p class="indent-8">这是四十多年前的一个故事。它发源于一个普通中学语文组在一起闲聊，聊出来的这么一个话题：想要每个人都写一篇文章，集中到一起出一本杂志。然后以语文组为主，大家积极配合参与，完成了这本杂志的制作。</p>
+                        <p class="indent-8">当时使用蜡纸油印的方式，人工刻版，手推式简易油印机印刷。由于都是手工方式，印刷的数量并不是很大，只有关注和感兴趣的同事或参与帮忙的同事才能得到一本。我有幸得到了一本手印杂志，一直珍藏保存。针对当今电子时代，我觉得非常有意义把它呈现在网上。</p>
+                        <p class="indent-8">文章反映了当时人们的精神面貌和所思所想，能够看到大家关心的事情。由于大家生活、工作在一起，所以很多所记录的事情都亲身参与。比如杂志中所述的大连旅游、龙湾旅游，都是学校组织的，大家一起去的，所以对文中所记录之事都历历在目。</p>
+                        <p class="indent-8">现在四十多年过去了，很多作者都已经不在了，但是他们的文章留了下来，他们的生活片段留了下来。希望大家在每篇文章后面的“读者评议与留言”里写出看完的所思所想，以及对作者生活的记录或回忆。总之，我觉得这是生活长河中瞬间的一朵小花，很值得玩味，将它再次发表出来，以纪念曾经的生活。</p>
+                    </div>
+                </div>
+
+                <!-- 杂志地脚居中页码 -->
+                <footer class="mt-12 pt-4 border-t border-stone-300/60 text-center text-xs text-stone-600 tracking-[0.35em]">
+                    — 后记 —
+                </footer>
+            </article>
+
+            <!-- 后记专属读者留言与浏览区 -->
+            <section id="postscript-comments-section" class="mt-6 bg-paper-light rounded-xl border border-stone-300 p-5 sm:p-7 shadow-sm font-sans">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+                    <h3 class="font-serif font-bold text-base sm:text-lg text-paper-ink flex items-center space-x-2">
+                        <span class="w-1.5 h-4 bg-paper-blue rounded-full inline-block"></span>
+                        <span>读者评议与留言</span>
+                    </h3>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">云端实时同步</span>
+                        <span id="postscript-comment-count" class="text-xs text-paper-muted">共 0 条留言</span>
+                    </div>
+                </div>
+
+                <!-- 发表留言表单 -->
+                <div class="space-y-3 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="postscript-comment-author" maxlength="20" placeholder="您的署名（选填，默认“热心读者”）"
+                            class="sm:w-1/3 px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm text-paper-ink placeholder:text-stone-400 focus:outline-none focus:border-paper-blue transition">
+                        <input type="text" id="postscript-comment-input" maxlength="300" placeholder="写下您对《秋果》往事的回忆或读后感..."
+                            onkeydown="if(event.key==='Enter') submitPostscriptComment()"
+                            class="flex-1 px-3.5 py-2 rounded-lg bg-white border border-stone-300 text-sm text-paper-ink placeholder:text-stone-400 focus:outline-none focus:border-paper-blue transition">
+                        <button onclick="submitPostscriptComment()"
+                            class="px-5 py-2 rounded-lg bg-paper-blue hover:bg-paper-blue/90 text-white text-sm font-medium shadow-sm transition shrink-0">
+                            发布留言
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 留言列表展示区 -->
+                <div id="postscript-comment-list" class="space-y-3">
+                    <div class="text-center py-6 text-xs sm:text-sm text-paper-muted bg-paper-sheet/50 rounded-lg border border-dashed border-stone-300">
+                        正在加载云端留言...
+                    </div>
+                </div>
+            </section>
+
+            <!-- 底部快捷导航 -->
+            <div class="mt-5 flex items-center justify-between font-sans text-xs sm:text-sm">
+                <button onclick="openArticleByIndex(MAGAZINE_DATA.length - 1)" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white shadow-sm transition">
+                    ← 返回《编后》
+                </button>
+                <button onclick="navigateTo('toc')" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white shadow-sm transition">
+                    返回目录
+                </button>
+                <button onclick="navigateTo('cover')" class="px-4 py-2 rounded-xl bg-paper-light border border-stone-300 hover:bg-white shadow-sm transition">
+                    回到封面
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部版权信息 -->
+    <footer class="bg-paper-light/80 border-t border-paper-dark py-4 text-center text-xs text-paper-muted font-sans">
+        《秋果》（一九八三年十一月汇编）· 数字化文学期刊纪念版
+    </footer>
+
+    <!-- 轻提示框 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-stone-800 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-sans flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-msg">操作成功</span>
+        </div>
+    </div>
+
+    <script>
+        // 完整《秋果》杂志数据（共19篇，已校勘错别字并按篇章完整编排）
+        const MAGAZINE_DATA = [
+            {
+                id: 'xu',
+                title: '序',
+                author: 'S.M.W.',
+                tocPage: '1',
+                pageRange: '序页',
+                paragraphs: [
+                    '为了提高教学水平，活跃教学空气，文科组的几位同志发起了“一分钟散文”竞品活动。发起之初，深恐应者寥寥。不料，在短短的几天内，竟收到了十几篇短文，并且全部制成了录音带，按规程进行了有声有色的竞品，效果很好。',
+                    '在这些文章中，或写山、或写水，都是亲身感受，或抒情、或叙事，都是真情实感；一鳞一爪，都有光泽；一草一木，都是有所为而发。这在本质上是难能可贵的，只恐其少而不厌其多。',
+                    '语文组的同志们为了表达对党的三中全会的纪念，利用业余时间，边刻边印并汇集成册，起了个名字叫“秋果”。',
+                    '春华秋实，天之道也。至于“秋果”的味道如何？那就由人品评吧。',
+                    '仅以此为序。',
+                    'S.M.W.  一九八三年十一月七日'
+                ]
+            },
+            {
+                id: 'weixingu',
+                title: '唯心谷',
+                author: '王炳山',
+                tocPage: '1',
+                pageRange: '1 — 3',
+                paragraphs: [
+                    '离开繁华的唯物城堡，经过主、客观关、宏微关，翻过宇宙岭，很快就到了唯心谷。',
+                    '唯心谷，这古老而神奇的胜地，是古贤和先哲荟萃的所在，这充满着无穷的想象和幻影的仙境蓬莱，这曾迷我多年使我神魂颠倒的地方，今天能如愿成行，真是幸甚至哉！',
+                    '我驾着“神风”轿车，沿着笔直的柏拉大街，经过欧几里三角区，进入了亚里士高速公路。我脚踏风驰离合器，手握如意方向盘，先用超音速，接着又用模拟光速按X（爱克斯）编辑的要求开始了一分钟的漫游。',
+                    '唯心谷，果然名不虚传，不负盛名。谷内光怪陆离的景色使我应接不暇，赏心悦目。',
+                    '嗬！那高耸入云的汉依大厦首先映入我的眼帘，令我为之倾倒而嗟叹。那富丽堂皇的战国体育场，又令我眼花缭乱。运动场上，百代和千秋两方的五万名运动员正在奋力拼搏，胜负难见。那构图精美，建筑巨丽的春秋俱乐部里，更是人声嘈杂，热闹非凡。广播器里正在播放着伯恩思进行曲：“目的是不存在的，运动就是一切。”这时，我依稀看到了李聃，正在青牛背上吟唱着什么“福兮、祸兮、依兮、伏兮”，公孙龙子手中拿块坚白石在大讲什么“白马非马”，仲舒先生弹唱着“天不变道亦不变”的汉家小调。而郑板桥却信手挥笔写下了四个大字“难得糊涂”。在黑格尔理想广场上屹立着耀眼的金字塔。塔的四周踱着宏伟的罗马教堂，莫高窟，释迦纪念碑，耶稣纪念堂……我还看到了非凡的普罗米修斯、英俊威武的黄帝、一千九百八十三岁的耶稣在传道；还有什么亚当、夏娃之流，伏羲、女娲之辈……',
+                    '在风景秀丽的牛奶湖上，游弋着无数条电子牛油面包船；岸边是无边的玫瑰丛，浓淡相宜的牡丹园，如毯如茵的青草坪，一片一片的君子兰……',
+                    '黄河夹杂着泥沙到这里沉淀，尼罗河水到这里不再喘粗气；翻滚的亚马逊河到这里一平如镜，密西西比和多瑙河在这里合二而一。还有印度河、幼发拉底、底格里斯、伏尔加河……都到这里来汇集、蒸腾。',
+                    '鲸到谷内来作客，恐龙在草坪上跳舞，群象在原野上行进。东北虎和非洲狮在争夺霸主，长颈鹿在中间调停，兔子和山鸡却甘愿作牺牲……',
+                    '啊！古往今来，多少英雄豪杰，风流才子，绝代佳人，一行行、一群群都在这里办理了定居手续。皇帝在谷里成了平民，将军在这里离休退职。只有学者还是学者，诗人还是诗人。屈原虽然平了反，可还是离骚满腹，长剑危冠高喊着什么“路漫漫……”。唯心谷内既无枪炮弹药之乱耳，又无上班下班下班上班之劳形，这我是不甚理解的。我正要去找南阳诸葛庐、西蜀子云亭，突然红灯亮了，一分钟到了，我只好匆匆结束这限时间的旅行。',
+                    '我留恋地望着唯心谷，心情难平。唯心谷啊！唯心谷。你是人类精神物质文明之花，你记录了人类进化的漫长历程。也许产生你的思想是唯心的，但是你的存在却实实在在的唯物。',
+                    'X（爱克斯）编辑，您说呢？'
+                ]
+            },
+            {
+                id: 'taishan',
+                title: '泰山',
+                author: '潘浚澎',
+                tocPage: '3',
+                pageRange: '3 — 5',
+                paragraphs: [
+                    '雄伟壮丽的泰山，是中国五岳之首。有“通天拔地之势”、“擎天捧日之姿”，古称岱宗。它象顶天立地的巨人，巍巍峨峨雄峙在山东省中部。',
+                    '泰山山脉沿黄河南岸延伸二百多公里，其极顶——玉皇顶，称天柱峰，海拔一千五百四十五米。泰山的余脉起伏于齐鲁天地之间，青山连绵，莽莽苍苍，气势磅礴。正如唐代的两位伟大诗人杜甫、李白所咏叹的那样：“岱宗夫如何，齐鲁青未了”……“任意览八极，目尽长空闲”……',
+                    '泰山是东方文物宝库，这是其它名山都不能比拟的。它是当之无愧的“天下第一名山”。宇宙间，大凡冠上一个“名”字的，如名山、名川、名流……不管地、物抑或是人，必然是闻名遐迩，出乎其类，拔乎其萃的。泰山在名山志中也是异乎寻常的佼佼者。在人的心目中，泰山本身就是“伟大”的象征，它的名字就是雄伟至极，崇高之最。因此，人们总是以泰山的美名形容人的优秀品质和卓越功勋，比喻崇高的事物：“泰山柱石”、“泰山梁木”、“稳如泰山”、“重如泰山”。对于它，历史上流传着多少美丽动听的故事：“赤鳞龙王”、“龙潭仙草”……这些美丽动听的故事使泰山又添上一层神秘色彩，更加迷人，更加叫人神往。到了泰山，你就能戴上魔指环进入了“天方夜潭”的宝窟，使你眼花缭乱，目不暇接。',
+                    '古代帝王把泰山称作“东岳帝君”，祀为神的化身。据史记载，有几十代君主，包括秦始皇、汉文帝、汉武帝、唐玄宗、宋徽宗以至清代的康熙、乾隆都到泰山举行隆重的封禅祭典，“东岳泰山之神”加了许多封号和桂冠。这一切都是为了借助泰神的偶像，抬高自己，巩固帝王统治宝座。他们所到之处，建庙修祠，架楼筑阁，立碑树传；历史上的文人骚客也络绎不绝，挥毫咏叹，留下了无数题刻墨迹。其中有：岱庙、碧霞祠、普照寺、斗母宫和王母池等古建筑群；天贶殿壁画、经石峪、秦篆刻石、唐摩崖碑、石坊、“经幢”；金阙、铜碑、铁塔等文物古迹数不胜数。这些瑰宝宛如撒金镶玉一般，遍布山麓山巅。整个泰山就是一座天然的历史博物馆——雕刻着东方文化的经典，这些珍贵的历史文物无不凝结着古代劳动人民的智慧，闪耀着精粹的艺术之光。'
+                ]
+            },
+            {
+                id: 'lanshawang',
+                title: '拦鲨网 —— 寄自海边的信之二',
+                author: '日戈',
+                tocPage: '5',
+                pageRange: '5 — 7',
+                paragraphs: [
+                    '天真“小人鱼”：',
+                    '过去你常和我说起海里的鲨鱼是如何的可怕，如何能吃人。可你呀，却不知道鲨鱼长得什么模样。',
+                    '这回我可看见了。今天上午我们参观了“自然博物馆”，这个馆的“海洋馆”里陈列着十几种鲨鱼，小的几斤重，大的上千斤，不论大小都长着巨大的嘴叉，尖锐的牙齿，凶极了，不用说都是吃人的家伙。其中有一条最大的黑头虎鲨，身长五米多，一千多斤重，两尺多长的嘴巴上长着两排利刃般的白牙。尽管它早已失去了生命，但那眼睛仍放着凶光，令人望而生畏。一位和你一样天真的解说员告诉我：这条鲨鱼是去年在大连渔场捕获的。',
+                    '中午我们到了“星海公园”，这里和“老虎滩”大不一样，海边没有黑色的礁石，而是一片温暖的米黄色沙滩。大海用她那温柔的呼唤把人们吸引到她的身边。当我到达这里时，海滩上已经十分拥挤了。我和同伴们随便找了一个空地，换上新买的游泳裤衩，便象久别的游子看到了慈祥的母亲一样张开双臂扑向了大海。',
+                    '可惜我的水性不好，要是你在场的话又该笑我这笨鸭子了。我往里游了不到一百米就没有多少力气了，赶快往回游。可离岸还剩五十多米的时候就已精疲力竭了。突然从左边传来了一个姑娘的声音：“喂，同志，别紧张，海水浮力大，你动一点就不会沉下去，跟着我。”',
+                    '我立刻受到了启发和鼓舞，终于踩到沙滩，一上岸我才发现，这不是“海洋馆”的那位解说员吗！',
+                    '“哎，同志，你怎么到这来了？”',
+                    '“我每天中午都来。”',
+                    '不知怎么一看见她，立刻使我想起了鲨鱼。“同志，解说的时候你说鲨鱼有时也会窜到浅海里来，这游泳场地会不会有鲨鱼呢？”',
+                    '“不会的，喏。”她向前指了指说，“为了确保游人的安全，前面五、六百米的地方设了一道拦鲨网。我每次都游到网就折回来，过了拦鲨网就危险了。”',
+                    '姑娘的话又引起了我这惯于思索的怪癖。人们喜欢把生活比作大海，海里有鲨鱼，生活中就没有吗？那贪婪和嫉妒的“虎鲨”虽没有长着尖锐的牙齿，但害起人来常常比真的鲨鱼还要凶残千百倍。游泳场可以设一道拦鲨网，生活中也可以设置吗？',
+                    '海里的鲨鱼是打不尽杀不完的，生活中的鲨鱼同样难以灭绝，而我们又每天要在生活的海洋中游泳，怎么能避开“鲨鱼”的侵害呢？让我们努力在生活中也设一道“拦鲨网”吧！——那就是人类的文明。',
+                    '善良的“小人鱼”呀，我来到海边不会给你带回什么礼物，但我可以把大海给我的启示送给你。'
+                ]
+            },
+            {
+                id: 'putaojia',
+                title: '高高的葡萄架',
+                author: '仇方迎',
+                tocPage: '7',
+                pageRange: '7 — 9',
+                paragraphs: [
+                    '爸爸在房前种了株葡萄，高高的架子直过了房檐。夏天，葡萄长得枝叶茂密，藤蔓蔓延，蜿蜒爬上竹竿，越过房檐，攀向屋脊。饭余，一家人在高高的葡萄架下，摆开小桌，团团围坐，泡茶，乘凉，聊天。弟弟就势在地上铺了凉席，舒适地蜷伏在上面，直到深夜。',
+                    '爸爸对花木开始热心起来是在我的下乡以后。小小的花园里，栽培着秀丽的文竹，碧绿的蟹爪，疏俊的刺梅，美丽的绣球，还有威严沉稳的令箭荷花，热情奔放的倒挂金钟，以及性格孤僻的仙人掌，默默馥郁的夜来香……虽没有奇花异草，却也清新、兴旺。好一番收获与侍奉，谁能理解养花人的心呢？',
+                    '众花中新落户的是葡萄。别见怪，葡萄不是花，而是“蔓生藤本植物”，那果实就极有用——酿美酒，赏明月，有唐人诗“葡萄美酒夜光杯”为证。然而在这凡宅小院，巴掌大的领土上，挤了这么多的花朋卉友，只求欣赏而已，谁还指望结果呢？',
+                    '大约五年前的一天傍晚，爸爸拿着一枝葡萄枝兴冲冲回家。我们都纳闷，火柴盒般的院落，贫乏瘠薄的土地，还种葡萄么？爸爸不说话，只默默刨坑，插枝，浇水，培土，还在旁边埋了一只死猫。',
+                    '我很不以为然，说它长不活；就算活了，也要患“软骨病”。',
+                    '然而它活了。小花园添了新伙伴，连仙人掌也恨不得马上开花。',
+                    '辛勤的照料自不必说。头一年窜出两米高，次年分成两杈，第三年就长成了大葡萄。浓密的叶子遮天蔽日，长长的须打着卷，贪婪地向前伸展。小小的四合院里，沛然一座好凉棚。谁见了都要夸一句：嗬，好葡萄！',
+                    '最喜人的是那小米粒状的黄花了。一串串，一串串，密溜簇集，招引得蝶啊，蜂啊，争先恐后跑来，上下翻飞，相扑戏耍。人说三年吃葡萄，还真有希望哩！',
+                    '没想到在这节骨眼上，葡萄遇上危机。因为“深挖洞”的缘故，它得搬家了。',
+                    '我们小心翼翼把它挖出，生怕碰了一根须，然后连根带土把它送进新居。我心里忽然涌起一阵淡淡的哀怜：“委屈你啰，我的好伙伴，你又扎了一次根！”我感慨地说：“这回它要能活，一定写文章为它立传。”妹妹弟弟拍手称快。',
+                    '它真的又活了。不但恢复了元气，鼓出了新叶，而且更粗更壮，昂扬向上。',
+                    '金色的秋天来到了，我们的伙伴不负众望，结出六串果实。紫色的椭圆颗粒上，淡淡地挂了一层“霜”，很象马奶子。但我没有亲见，是妹妹弟弟来信说的。',
+                    '当我忠实的朋友从家归来，家人请她带来这清香四溢的果实，我真是百感交集。葡萄尚不负人，我能负它么？于是我欣然动笔——',
+                    '我爱那高高的葡萄架，我爱我勤劳朴实的家。',
+                    '【刊尾附记 · 改题】李哉老师的《太行掠影》原名《太行秋》，后来觉得太大了，拟改“太行秋叶”。“一叶太行秋”，也不妥；一位老师说，从内容看，当是一瞥。大家说，那就改《太行掠影》吧，名与实称。'
+                ]
+            },
+            {
+                id: 'taihang',
+                title: '太行掠影',
+                author: '李哉',
+                tocPage: '10',
+                pageRange: '10 — 11',
+                paragraphs: [
+                    '每当霜叶红了的时候，我就想起了太行的秋色。',
+                    '几年前，一个偶然的机会，我有幸去了太行山区。那里的山，那里的树，那里的人，给我留下了深刻的印象。',
+                    '记得我乘汽车初进太行的时候，竟把满树桔红色的柿子当成了东北的霜叶，脱口而喊道：“红叶！红叶！”热情的服务员告诉我：“那不是红叶，是柿子。”“柿子！”我更惊奇了，就是商店里买的冻柿子？怎么和秋叶一样多！我羡慕太行山的秋天了。',
+                    '柿子树都是长在沟壑里的，可能是坡陡的缘故吧。这儿的沟谷特别大，石头多得很。公路顺沟而上，两旁长着象家乡的杨柳一样普遍的柿子树。沿途偶有几户人家，也都被柿子树环绕着，绿叶，红果，白墙，灰瓦，真象一幅幅美丽的秋色图，给人一种实惠、和谐的感觉。但在和谐之中，也有不和谐之处。沟谷两旁，常看到当年“学大寨”的痕迹，荒芜的石堰子病卧在那里，象是惹在人们脸上的刀痕。',
+                    '太行山的身姿和东北的山不一样，它一律是陡峭的，坡度都在八九十度，所以看上去很巍峨。山上没有树，石头多是裸露着，因此即便是在秋天，也没有乍眼的颜色。这倒给人一种庄严之感。',
+                    '山石险峻，形状古怪，免不了就有神奇的传说。热心的当地人毫无保留地向我们作介绍。据说这山是当年神仙挑来的；穆桂英曾在这里扎过营；当年的洪州城就在太行脚下；抗战时期，朱德总司令还在这里指挥过全国的抗战呢！这一切一切都给太行山涂上了神秘和英雄的色彩。',
+                    '汽车司机非常体贴人情，在柿子树多的地方停了下来。我下车后先仔细看了柿子树。它的干的纹很象东北的桦树，果子躲到叶子里，但藏不住它那丰润的身段。当我有生以来第一次把鲜柿子送到嘴里的时候，简直甜到心里了。商店里买的柿子无法同这相比，看来冻过的东西总是没味的。我摘了一兜，一不小心被石头绊摔了，手还划了一道口子，还是那热心的服务员，用她自己的手绢给我包上的。可惜我当时过于腼腆，竟不好意思问她姓名。那一路我真过“甜瘾”了，嘴是甜的，心里更甜。现在想起来，甜味犹存。',
+                    '这是几年前的事了，时间虽在流逝，但那太行的山，太行的柿子，太行热情的人，还叫人难以忘怀。每当霜叶红了的时候，我就不由自主地想起了太行的秋……'
+                ]
+            },
+            {
+                id: 'fenbi',
+                title: '粉笔',
+                author: '高振和',
+                tocPage: '12',
+                pageRange: '12 — 13',
+                paragraphs: [
+                    '粉笔看起来很平常，它没有华丽的外衣，体貌更谈不上健美，简直是微不足道，因此常不被人重视。也许是由于职业的关系吧，我却总感觉粉笔有一种内在的美，在它身上有着许多闪光的东西。且不说它那洁白无瑕的躯体，有冰一般的清，玉一般的美，也不说它那无私的自我牺牲精神，象蜡烛一样毁灭了自己而造福于人类……仅就它那默默无闻的品德来说，也足以令人赞叹不已了。',
+                    '它帮助人们传授知识，可谓功绩显著矣！然而，它从不炫耀自己，只是默默无闻。它踏踏实实地工作，粉身碎骨，在所不惜，可谓勤恳忠贞矣！然而，它从不矜夸自己，只是默默无闻。“讨厌，这到处飞扬的粉笔末！”自己不被理解而又承受这难以忍受的指责，然而，它毫无怨言，仍旧默默无闻。',
+                    '这是怎样的一种美德啊！它使我联想到铺路的石子，任车辆碾压，任行人践踏，始终默默无闻，尽自己的力量。它使我联想到我们的祖先，为了创造光辉灿烂的历史文化，有多少呕心沥血的默默无闻者。它使我联想到我们的父辈，为了新中国的诞生，有多少抛头洒血的默默无闻者。它使我联想到我们年轻的一代，为了四化的建设，有多少废寝忘食的默默无闻者。啊，粉笔！我赞美你，因为你的美德是中华民族的一种光荣传统。',
+                    '在生活中我曾遇到过这样的事：公共厕所的板子掉了，又被人钉好了；便池外边有了粪便，又被人清扫干净了。这是谁干的呢？邻居们也寻不清楚。一次，偶然被我发现了，一个年近七十的老人——默默无闻者。是啊，生活中有多少这样的人，他们象粉笔一样，踏踏实实，任劳任怨而又默默无闻。正是由于他们的存在，才使我们的生活变得这样美。',
+                    '啊，粉笔！你使我悟出了一个道理：伟大往往寓于平凡之中，功绩卓著者往往是默默无闻者。',
+                    '粉笔看起来很平常，是那样地不被人重视，然而，我赞美它。',
+                    '愿粉笔的美德洋溢八荒，使我们的生活变得更美吧！'
+                ]
+            },
+            {
+                id: 'luotongshan',
+                title: '春游罗通山',
+                author: '李旗',
+                tocPage: '13',
+                pageRange: '13 — 15',
+                paragraphs: [
+                    '柳河县境内有座不出名的山——罗通山。由于交通不便，很少有人游过。所以，即便是有些声誉也杳然了。',
+                    '说是春游，时间又晚些，是春末夏初。但北方春天来得迟，春意尚浓。',
+                    '我们一行三人，乘休息之机，连夜赶至柳河，乘汽车到达距罗通山三十里的一个村庄。从这里遥望，只见群山簇拥着一座淡蓝的山峰，那便是罗通山了。',
+                    '罗通山比其他山高，山的中央被一条沟谷分成两半。半山腰沟谷中有个明显的洞，那是罗通山著名的水洞。',
+                    '近望山势陡峭，树木葱茏，涧水淙淙。沿小路，傍溪水绕进山间，只见颜色艳丽的几蝶追逐嬉闹，鸟语清脆入耳。路旁的溪水潺潺而过，时而直泻，泛起白花；时而迂回宛转，苔藓苍红。溪边的青草鲜花，色艳逼人，随风摇曳。道边的丛林，枝繁叶茂，清风吹来，沙沙作响。山静，静得发幽；山美，美得甚亲；似画，画不出；如幻，却在眼前。',
+                    '顺羊肠小路曲折盘旋，蹬至半山腰，已是力不从心，汗流满面了。此时要是到水洞内喝口清凉甘甜的泉水，该有多舒服，可水洞不知在何处。寻一荫凉处，仔细观望：山下，绿树茫茫；山上，林叶蔽目，已是不识罗通真面目了。',
+                    '至极顶，靠左侧有巨石如刀劈之势，高数丈。屹山几株柞树向下俯探如鹰欲飞，很是险峻。游人不禁为此称绝，拍照留念。',
+                    '罗通山山顶开阔，中间低，四周高，如碟状。土质，无石块，树木稀少，似有人耕作过。这里有古城墙遗址，被人们称为东城。因此，也曾吸引不少有志者前来考察。发掘出的文物有古剑、马饰、箭头、古币等。',
+                    '顺下山的路寻至山腰处，忽见一石壁如削，又如拔地而起的石门，高十余米。壁上题两个朱红大字：“水洞”。石壁左侧有一巨隙可入，内如巨室，宽敞而昏暗。忽听水响如炸，似扑顶而来。惊疑中只见水从高处飞溅下来，其势之猛，不可抵挡，犹如一条银鳞闪闪的飞龙扑入潭中，游者此时已被此景惊呆，但很快就转为惊喜若狂，恨不能闪进那飞瀑之中，与它化作一股，飞腾起来。抬眼望，飞瀑之上有一洞可入，游者不顾飞瀑之险，攀壁而上，弄得浑身湿透，钻瀑而达其顶。瀑顶上有窄道约半尺、长三米左右。窄道尽处有一岩石裂缝，从中喷出一股清泉，飞翻着白花，水势很猛。从岩缝中喷出的水奔至瀑布顶后直跌而下，又转流洞外，刚好呈“之”字形，故笔者称之为“三叠瀑水”。',
+                    '水洞中的泉水清凉甘甜，沁人心脾。喝一口便透入肺腑，游者赞不绝口。如能在此山设一酒家，依此甘美之泉，定能酿出扬名美酒。加之此山风景秀丽，兼有古迹，辟为游览区，不是可以为我国北方更添风韵吗？无奈何，山虽婀娜无人晓，千秋万载枉妍妩，留得今世仍处子，谁能嫁娶搭鹊桥？',
+                    '当日傍晚，离开了罗通山。她的身影渐渐远去了。晚霞迷雾在她身上披上层薄纱，显得更加瑰美。游人去了，而她依然留在荒凉的夜色中……'
+                ]
+            },
+            {
+                id: 'laoling',
+                title: '秋游老岭',
+                author: '杨雪洁',
+                tocPage: '16',
+                pageRange: '16 — 18',
+                paragraphs: [
+                    '七九年的清秋，我曾途经老岭。四年后的今天，我有幸重游，悉心领略了老岭的山光水色。',
+                    '登上老岭之巅，数百里风光尽收眼底。巍峨挺拔的群峰，象威武的战士，守卫着祖国边疆；连绵起伏的山峦，象横亘林海中的斑斓画屏，艳丽迷人。云虹女神好象刚离开这儿，用翠羽丹霞把大地点缀成姹紫嫣红的花园。抬头望，空明澄碧，大雁南飞。这五彩缤纷的世界，难道不象出自苏州绣女手中荟萃北国秋色的一幅绚丽的罗绮？',
+                    '漫步在密林中，踩着厚厚的落叶就象走在松软的地毯上。这里的树，又高又直；鱼鳞般的松树干，条绒似的椴树干，白桦树着暗格的桦树干，都象经过精心雕刻的一般；参差的树枝象手臂一样伸向蓝天，托起树叶在秋风中瑟瑟作响。啊，小小的树叶，多象优秀的歌手，在秋风的旋律中，唱起激人奋进的赞歌；又多象无畏的战士，在残酷的现实中，绝不逃避严冬将至的考验，表现出那不屈不挠的斗争精神。',
+                    '游憩在山脚下，另有一番景致。不说潺潺溪水象小姑娘在山涧里欢跳而去，也不说山石和枝条象多情的小伙子与水姑娘嬉戏，只那幽静的碧潭，便使我感到十分惊喜！它不大，五米多宽，前面、两侧立着怪石，中间有容纳七八人的空地，对面是山底，潭水倒映着老树枯藤。远远观去，溪流入潭，就象琼浆玉液斟进银壶；碧潭倒也象珍藏在深山老林中的幽宝镜。我走向空地，靠近潭水，仿佛来到酣睡中温柔安详的少女身旁，哪怕是脚踏碎石发出“咔咔”的响声，也不能把她从梦里惊醒。我站在这里，渐渐地感觉眼前的一切都在浮动，瞬间，我竟象变成神童，不知何时来到这仙境。嗨！这不是天女沐浴的地方？你看，她们刚刚离去，潭边碎石还漫着未干的水渍，树下还留着她们戏耍时的足迹，缭绕在树丫间的薄雾，又象那位天女忘戴的纱巾，或许是特意留给她心上人的。她们曾在这里尽情欢唱，若登上怪石，耳旁仍能听到清越幽雅的歌声。',
+                    '碧潭一米来深，没有一丝涟漪。我投下石块，阳光把泛起的波纹映到错落的木石上，就象四散的鱼群！这时你看水晶般的潭底：小虾慌慌张张钻进绿绒绒的水草，石缝探出螃蟹的头须，张开两只大甲，象在说：不准打扰这里的安静。一池潭水，清澈透明，绿得似一块晶莹的碧玉，我要是鱼儿该多好，一定游得痛快淋漓。',
+                    '老岭的山山水水，无论走到哪里，都能激起我的诗情画意。如果说，头一次只掠上了一眼，它便吸引了我，今天我则饱享了老岭秋色的眼福，使我对大自然的爱愈加深切、痴情。',
+                    '我离开老岭，带回黄芪、元枣、山葡萄，还有一片枫叶。别看枫叶小，可它却是老岭面貌的缩影，它红得象团火，给我斗争、胜利的勇气。每当我看到它，眼前就涌现出老岭的秋景。'
+                ]
+            },
+            {
+                id: 'kusedehai',
+                title: '苦涩的海 —— 寄自海边的信之一',
+                author: '日戈',
+                tocPage: '18',
+                pageRange: '18 — 20',
+                paragraphs: [
+                    '我的“小人鱼”：',
+                    '还记得我俩那次的谈话吗？当你第一次向我讲述了你那催人泪下的经历以后，我说：“小于呀，生活给了你那么多的痛苦，为什么你还那样乐观呢？”当时你微微仰起脸儿，望着缀满繁星的海蓝色夜空，许久许久你才轻轻地说了一句：“也许因为我是在海边长大的吧”。',
+                    '“大海会有这么大的魅力吗？”',
+                    '打那以后我便喜欢一切海的画卷、海的赞歌、海的诗篇。向往着有一天也能到海滩上走一走，静静地思索一下这神秘的海。',
+                    '没有想到今天真的来到了海边。',
+                    '下午三点多钟我和朋友们一起来到“老虎滩公园”。一望见大海，我的心立刻狂跳起来，啊！海——这就是海——真正的大海，一碧万顷，波光粼粼，一艘轮船正从海天相接处缓缓驶来。当我迎着大海的微笑踏上海滩的时候，那拍击礁石的浪涛声一下子唤醒了我沉睡多年的童心。我忘记了自己的年纪，忘记了昨天的恶梦，忘记了一切深沉的思索……完全象一个孩童，贪婪地呼吸着海腥味的空气，拾几个五光十色的贝壳，跳上浮桥，扔一把海石，惊走一群群无忧无虑的银鱼，从这一块礁石跳上另一块礁石，雪浪花打湿了衣，简直成了快意的事。',
+                    '两个多小时的光阴就在人们乐而忘忧之中悄悄地逝去。',
+                    '夕阳沉碧，幽蓝的海水立刻染成了红色，宛如一泓荡漾的铁水，天空恰似一幅灿烂的彩锦。我的心也仿佛燃烧了起来。面对着如此雄浑博大的壮丽绮景，我顿觉我所见过的一切宏伟的画卷，听过的昂扬的歌声，吟过的壮丽的诗篇都完全失去了魅力。',
+                    '更深人静，我静静地思索，难怪热恋的人儿喜欢到海边追逐，痛苦的人们乐于到沙滩上徘徊。',
+                    '大海是慈爱的，她愿把欢乐献给一切善良的人们；大海是深沉的，她会引导求路人去开拓新的人生。大海是壮丽而又辽阔的，她给诗人以灵感，给画家以激情，给歌手以昂扬的歌音。',
+                    '一切愿意投入她的怀抱的人——儿童，她给以温柔的抚慰；少年，她给你光辉的理想；中年，她还你以青春的力量；老年呢，她会再送你一颗灼灼童心……',
+                    '大海呀！在你的怀抱里懦弱的人会变得勇敢，粗鲁的人会变得柔情，自私的人会感到羞愧，心胸狭窄的人也会变得豁达而通融。',
+                    '可是大海怎么会有如此的心胸和魅力呢？',
+                    '月光下我辗转难眠，无意中触到了海水打湿了的衣袖。也许完全出于下意识，我把它放到嘴里吮了一下，一种夹着苦涩的咸味立刻充满了我的口。可同时象有一颗流星在我心灵的天幕上一闪，一下子照亮了我的思想。',
+                    '海水是苦涩的，人生也是苦涩的；海水是咸的，眼泪也是咸的。几千年的人生充满了苦涩的挣扎，几千年苦涩的眼泪淋漓成河。大海也许因为饱尝了人生的痛苦和眼泪，才具有了如此伟大的性格吧！',
+                    '我的“小人鱼”，以上寄自海边的遐想不知能否注解你那次给我的回答。'
+                ]
+            },
+            {
+                id: 'wutongshangshi',
+                title: '梧桐伤逝',
+                author: '秦颖',
+                tocPage: '21',
+                pageRange: '21 — 25',
+                paragraphs: [
+                    '每颗心都在为自己寻求归宿，每个人都有自己的痛苦和悲伤，有的人眼泪流在脸上，有的人眼泪却是流在心里的。',
+                    '枫叶如丹的金秋是收获的季节；然而，秋天并不把快乐平均分给每一个人。',
+                    '一九八三年九月二十六日。日暮黄昏，山城某职工宿舍三楼的一个窗口，徘徊着一个目光忧郁、惆怅的姑娘。偶尔，她凝视着窗外，眺望远方的山峰、峭壁，似乎在追忆着什么……',
+                    '秋风凉雨，寒沙阵阵，路旁的小树猛烈地摇曳，好象要连根拔掉似的，房屋上的瓦片和屋檐下的木板被风甩在地上。讨厌的风沙吹得行人睁不开眼，漫天昏黄，大地一片阴霾。',
+                    '在暴雨未到之前，一辆普通的军用吉普车缓缓地开进职工宿舍大门，车上走下两位军人，直奔三楼。',
+                    '片刻之后，有人敲门。姑娘蓦地从沉思中醒来，开口喊道：请进！',
+                    '门开了，她发现进来的竟是两位陌生的军人，态度那么严肃而庄重，还端着件亲人的骨灰盒。她立刻倒抽了一口凉气，精神马上紧张起来。其中一位年轻的战士说：“您就是东方映丹同志吗？”“是的。”姑娘慌张地答道。战士接着说：“这是我们军区的司令和政委，他们有要事要同您谈谈……”一位首长接着说：“秋子云同志是我们军区的前秘书，他于九月二十一日下午死于脑出血，临终前他说让我们将此事务必通知您，请您不要太难过……”话音未落，东方映丹嘴唇抽动了几下，脸色苍白，神情有些呆滞，由于极度悲恸，她竟昏厥过去了……',
+                    '朋友，你见过与亲人永别的情景吗？你经历过那种令人心碎的场面吗？一个久经沙场的老指挥员，见此情景不禁潸然泪下，慢慢地低下了头，也陷入了极度的悲哀。',
+                    '此时此刻，东方映丹心中的神经在摇晃，精神上的支柱在倒塌，良心在蠕动，灵魂在呻吟。',
+                    '古往今来，真正以爱情为基础结合的并不多见，然而，历史上相爱而不得团圆的悲剧却不断重演。现在映丹才明白自己也真的成了悲剧的角色。',
+                    '一九七三年九月。在长影剧场举行了《春城之秋》音乐会。',
+                    '“下面请欣赏小提琴独奏，演奏者，东方映丹；钢琴伴奏，戈沙。第一首乐曲，‘维奥特二十三’，此曲是德国十八世纪古典乐曲，是我国中央音乐学院六五届毕业生毕业试曲。”报幕员清脆的声音回荡在长影剧场的礼堂里。话音刚落，观众立刻把钦佩的目光投向一位年纪二十左右的窈窕淑女。她那精湛的弓法技巧表演淋漓酣畅，独辟蹊径；随着乐曲节奏的变换，可以使你尽情地畅游一次那美丽的多瑙河，仿佛肖邦把你带到那古老的世界乐乡与维也纳的施特劳斯。那种铿锵的旋律和那柔美的半音音阶，丝丝入扣，扣人心弦。时而宛如高山瀑布，飞流直下，时而如同涓涓小溪，流水潺潺，时而把你带到那绿草如茵的原野，时而又把你带到那繁华的巴黎街头。倘若你闭上眼睛，你会觉得有一位美丽的拉丁少女披纱在你眼前翩然起舞。',
+                    '“噢！那不是东方少女，而是西班牙女郎……”这四十分钟综合高难练习曲的精彩表演，竟使世界音乐大圣肖邦的《旋律》，贝多芬的《G大调小步舞曲》，莫扎特的《紫罗兰》也都为之逊色，失去了以往在世界乐坛上独占鳌头的魅力了。',
+                    '台下就坐的人群之中，有一位衣着典雅的青年，深深地被这首乐曲吸引了，他觉得自己从未听过这么完美的古典乐章，也从未被任何人的演奏所倾倒过。他觉得此演奏是受过严格训练的，至少小提琴教程霍曼、开塞、马扎斯、小顿特、顿特……她是系统地练过的。音乐会结束了，可他头脑中还是余音袅袅、音韵悠悠。这位青年名叫秋子云。',
+                    '子云是吉林师大中文系学生。由于专业不同和东方映丹很少接触，在一次师大各系诗歌表演会上子云唱过歌剧《钗头凤》的主题歌，东方映丹很欣赏这首词，子云也很爱好音乐。后来他们在各自去长影乐团白欣老师那里去学琴见过面，那以后他们彼此认识了，同年他们相爱了。',
+                    '春城的湖光潋滟在悄悄地为他们祝福，渤海晚霞的余辉曾为他们拍下了相伴的倩影，风光旖旎的林荫小径留下了他们深深的足迹，月光老人曾听过他们以往的海誓山盟。子云常吟孟郊的诗句：“梧桐相待老，鸳鸯会双死。”',
+                    '转眼，三年的大学生活结束了，由于东方映丹是从朝鲜清津市回国的归国朝族华侨，家人仍在国外，对她和汉人结婚颇有反感，所以他们痛苦地含泪分别了。一个走上部队的文书岗位，一个走向小城去教书。多少年来，他们只能是隔山相望，“千里共婵娟”。每逢佳节他们互赠礼物，离别近十年之久，往来信件三百余封。有带血的字书，也有一缕青丝寄深情。子云常用“两情若是久长时，又岂在朝朝暮暮”这样的词句来安慰东方映丹，也安慰自己。',
+                    '就这样，他们一别多年，不曾见过面。谁料想那春城车站最后一次挥泪告别竟成了今生今世的诀别。',
+                    '梧树倒去，桐树必然忧伤。'
+                ]
+            },
+            {
+                id: 'wu',
+                title: '雾',
+                author: '浑江十六中 韩少民',
+                tocPage: '26',
+                pageRange: '26',
+                paragraphs: [
+                    '早晨的雾象一方轻纱，似有小姑娘的手扯着到处飘漫，遮住了山川，遮住了村舍，遮住了四野。我望呀，看啊，可是什么也看不清。昨天的一切还都清清楚楚，一夜之间，这四外的东西都变得迷蒙蒙的了。',
+                    '“这讨厌的雾”，我有些恨怨你极了，是你遮住了一切，是你隔断了我的视线。',
+                    '然而你不会持久，太阳升起来了，这迷雾很快就被驱散了。一切都恢复了原貌，美丽的大自然又对着生活露出了笑脸。',
+                    '我心中的雾象一缕云烟，迷住了我的心窍，迷住了我的双眼，使我看不到生活的霞光。昨天的一切都明朗灿烂，怎么忽然间我心中飘来迷雾一团团？是我天真，是我幼稚，还是我没有托起生活的风帆？',
+                    '这不可捉摸的迷雾啊，可以遮住山川、树木，但太阳一出，你立刻就会消散。生活的重重谜团啊，你只能使我迷茫一时，但绝不会遮住我的双眼。',
+                    '当理想之光在心中升起的时候，我的眼前仍然光明灿烂。'
+                ]
+            },
+            {
+                id: 'qingchenpaobu',
+                title: '清晨跑步',
+                author: '赵力',
+                tocPage: '27',
+                pageRange: '27 — 28',
+                paragraphs: [
+                    '当启明星尚未眨眼时刻，早起的人们已在马路上揭开了一天生活的序幕——长跑。',
+                    '我置身在这巨大的人流中，眼望川流而过的人们。那朝气蓬勃的少年，那步履矫健的青年，那坚韧不拔的壮年，更感人的是那耄耋龙钟的年花甲人。他们尽管已失去了潇洒的体态，矫健的步履，但他们的生命之火还是那样燃烧着，他们还在人生的征途上奋力冲刺。',
+                    '啊，多么感人的场面，多么醉人的晨曦。春风拂面多么惬意，空气清新多么自在。慢跑在平坦的马路上，展望田野、群山、工厂、村庄，一幅波澜壮阔的画卷。由此想到是它铺开了人生的征途，人生是漫长的，生活是绚丽多彩的，一切热爱生活的人，会得到它充实的报偿。',
+                    '早起长跑，生活中多么平常的一幕。但我却从中感到力量和给予。无论是听到那调皮孩子学叫卖的怪声怪气，还是那抑制不住内心愉悦而挑逗睡梦中的人们的不礼貌行为，都不使我反感。我理解他们，同情他们。因为我自己何尝不是如此呢。不是年长了，我也多么想在饱饮新鲜空气后，大声呼喊：醒来吧祖国，醒来吧人们！快欣赏晨露中大自然之美，享受生活赋予我们的天伦之乐。吐出二氧化碳，吸进新鲜空气。朦胧的景色中漫跑，送别黑暗迎来祖国每一个黎明。多么自豪，多么高兴。我们是打开每天生活大门的自由神。我们多么充实，我们又多么有精神。在晨跑中开始的一天——学习、工作、生活别有风味。定将使我们的人生更有意义，定将使我们的生命之火炽热不熄。',
+                    '亲爱的朋友们，追逐时光吧，坚持晨跑这项运动，迎接祖国的每一个黎明。'
+                ]
+            },
+            {
+                id: 'tiantiandeqiuguo',
+                title: '甜甜的秋果',
+                author: '李哉',
+                tocPage: '29',
+                pageRange: '29 — 31',
+                paragraphs: [
+                    '敞篷汽车在盘旋曲折的山路上奔驰着。飞快的车轮子甩下了树木，甩下了村庄，也甩下了我们往日的疲劳和烦恼。',
+                    '车是快的，但游者的心更快，它早已抢先品尝老岭的秋果了。',
+                    '长白秋色令人赏心悦目。高山大谷，五彩缤纷。万木丛中，奇峰怪石，竞相献态，随着车轮子的转动，它们也变幻着身姿，俨然是在招徕游客。',
+                    '汽车在太阳前面冲上了老岭，车身还没有停稳，大家就嗖嗖地跳下来，夺步奔向高坎，想一览岭南风光。然而很遗憾，岭南还是岭，望去无尽头，不过这倒使人真正领略了“山外青山楼外楼”的妙处。',
+                    '野游的内容是“各取所需”。饱餐过后，采蘑菇的，摘野果的结伴而散。我侧重观光，于是约几个志同者向山谷摸去。',
+                    '茂密的大森林，树木膀挨膀地站着。林中很暗，偶有几道阳光射下来，像是几支电筒。我们边走边摸着身旁的树，觉得新奇可爱。平日虽说天天可以看到树，但那都是些散巴巴长着的，看上去自私，不及这里的上进。噢！我懂了，生长在森林中的树都是笔直向上的，因为它们扑奔阳光；生活在集体中的人，也都是积极上进的，因为他们追求光明……',
+                    '哗哗哗，不远传来水声，我们加步奔走，哧！一条小溪欢快地蹦下来，在接近沟底处形成一挂小瀑布，瀑布不很远的地方，躺着炕大小的一潭深水，四面巨石突兀，上有枝叶掩映，潭水好象凝固了，似乎可以上去滑冰。这里罕见人迹，也许这正是它奇特的原因。',
+                    '我逆流觅去，一路多有葡萄、元枣藤架，但它们都爬在老高的树梢上结下馋人的果子。我们好一阵子挑选，才停在一棵较矮的元枣藤下。我捷足先登，拽住藤条往上拔，没拔多高藤断摔了下来。这一摔倒清醒了：对呀！不能凭借藤条上树，它本身还是依附者呢。于是我又顺着树干爬去。但在接近树梢处，我感到力气衰竭了。剩下的距离显得那么遥远。难怪古人说：“行百里半九十”啊！',
+                    '“不能半途而废”，我稍喘了口气，又猛爬了起来，终于上来了。我撸下一串元枣子塞到嘴里，真甜！比在树下拣到的强多了。看来只有敢于攀登者才能尝到这美味。',
+                    '当我们返回集中地的时候，其他人也满载而归了。大家互相品尝着胜利果实，讲述着不凡的经历，甜甜的秋果早已冲散了人们的疲劳。'
+                ]
+            },
+            {
+                id: 'xiaoxitan',
+                title: '老岭深处小溪潭',
+                author: '李丙振',
+                tocPage: '31',
+                pageRange: '31 — 32',
+                paragraphs: [
+                    '于老岭之巅，顺公路而下，约三里许，便闻右侧涓涓流水之声，宛如演奏水琴，叮咚悦耳。劈棘、寻道、踏枯叶而行，水声渐渐明朗。行十余步，便有一小潭展现于目前。',
+                    '小潭直径约五米，略呈簸箕形。潭水深约一米五十，清澈见底，偶有小鱼虾出没嬉戏。水面平似明镜，画尽周围山石树木之颜色，犹如一幅艳抹绢丝国画。小潭由三块大石环围而成，石头皆灰色。潭水由簸箕口出，直奔正东流去，绵绵几十里，然后汇入鸭绿江。三块大石，居中一块，象一只大蟾蜍卧而欲捉食之貌，机警、憨悍，昂首待发。',
+                    '溪水由它的底部流入小潭之中。南面的一块如一只大蛤蜊，方好出水晒日，而被人惊动，惶恐不安作合拢状。北面的一块又象一头卧而反刍的老灰牛，神态安详，养精蓄锐。三块巨石天然造就，各具情态，惟妙惟肖。大石表面可见流水冲击的痕迹。滴水穿石的“韧”字便体现于此。同游者站在蟾蜍下颔，面临小潭，赞叹不已，纷纷留影而去。',
+                    '饮水思源。踏着长满青苔的乱石逆流而上，溪水叮咚、潺潺，涓涓交相呼应。行五十步，寻见溪流在乱石挟持下，沿山坡跳动而下。溪流约长一百五十米，宽一米。手掬一口，沁尽心火。溪流两岸的乱石大如磨盘，小如斗，参差错落，青苔覆盖。据“考证”是火山爆发而成，溪流源头，是从一大石缝中吐出，流速急促，声音宏大、澎石而起、珍珠四溅、树影稀疏、静动分明，妙趣横生。虽时值初秋，但游人却春晖满面，精神倍爽。同游者对景感叹说：“书林漫步不畏远，无人迹处有奇观。事事皆然也。”'
+                ]
+            },
+            {
+                id: 'longwanzhichun',
+                title: '龙湾之春',
+                author: '王秀芝',
+                tocPage: '32',
+                pageRange: '32 — 34',
+                paragraphs: [
+                    '金川的龙湾，虽藏在长白山茫茫林海之中，但“桃李不言，下自成蹊。”在这春日寻芳的时节，还是招引着远方的游人。',
+                    '我们一早来到这里，正是一个难得的好天气。路一转弯，前头的人喊着：“到了”。我赶紧跑上前去，站在山口上，嗬！好大一个天然湖啊。整个湖象一块巨大透明的玉石镶嵌在翡翠色的群山之中，秀美玲珑。绕湖有一条狭长的小路，那是热爱生活，热爱自然的人踩出来的。虽说人到中年，我们还是象孩子似地跑到湖边的小路上，绕湖而行。',
+                    '湖水平静如镜，上面笼罩着淡淡的乳白色的雾气，朦朦胧胧；水面倒映着四周山峰的倩影，影影绰绰。湖水是那么清澈纯净，没有一丝尘滓，就是水底的细石用手搅动也泛不起一点脏物。离湖岸不到三尺，湖水就深不见底了，那里面一定是一个神秘的世界。“鱼！你看鱼。”一个同伴惊喜地喊道。我顺着她手指的地方看去，可不是鱼么，只见一条足有二尺多长的大鱼跳出水面，又落下去，漾起了圈圈涟漪。仔细看，噢，这儿的鱼真多，鱼儿不断跃出水面，此起彼伏。',
+                    '四周山峰挺拔隽秀，葱茏的树木都是自然形成的，各式各样的树，疏密交错，亭亭玉立，千姿百态，争相竞秀。树色虽然都是绿色，却浓淡相宜，一树是鹅黄色，两棵大树如鹤立鸡群，高高耸立，枝叶交错，粗壮雄浑，好象两位英武的卫士，挺拔清秀，又象两位翩翩起舞的少女。山崖上的映山红在万绿中是那么鲜艳夺目，一树一树的白花开得纷纷扬扬。路边长着一簇簇的野花，草草莽莽，虽矮小，但却是这和谐的大自然中不可缺少的。',
+                    '善于思考的人，即使在这如仙境般的美景之中，也不停止对真理的探讨。有人见景生情提出了问题：“这儿的水深的地方不见底，浅的地方又一眼见底，我们做人是象深水好呢，还是象浅水好呢？”于是我们又议论起这人生的哲理，有的说象深水好，深沉，渊博；有的说象浅水好，单纯，明快，一路讨论，没有结论，还是到生活中去探讨吧。',
+                    '我们绕湖一周，足足用了一百零八分钟。这时，东方出现了一片绚烂的朝霞，湖面的雾气渐渐消散了。大龙湾在一片朝霞的映衬下，显得更风致了。'
+                ]
+            },
+            {
+                id: 'qianshanjixing',
+                title: '千山纪行',
+                author: '王云志',
+                tocPage: '34',
+                pageRange: '34 — 36',
+                paragraphs: [
+                    '路，伸向丛山峻岭之中，象一条线牵着那庞大山群缓缓地向我迎来。路边，草木迅速地同我见面、告别。我无暇顾及它们，心早已扑进千山的怀抱。近了，近了！山越来越显高大，视野越来越显狭窄。深邃的碧绿，使我神思飞驰；神秘的肃静，使我产生一丝敬畏。旅途的疲乏感时时作难，然而，随着车子嘎地停住，刹那间，一切不适便荡然无存了。高高的山门赫然耸立眼前，门楣上两个遒劲的字“千山”，这两字出自诗人和佛教协会会长赵朴初的手笔。我在门前伫立良久，说不出来的一种感觉在我的心里蠕动着。',
+                    '进山的路崎岖曲折。走了不知多久，来到一座庙前，只见方石铺地，雕梁画栋，面目慈祥的佛静静地合掌稳坐，似在沉思。我的千山门前的感觉又复现了出来，我无意追溯其源，或许那种朦胧的东西竟是对佛法的虔诚？不管怎么说，我目睹了几百年前的古建筑的风采，看见了多少人悉心敬畏的神佛们。有过多少人，一面承受生活的不幸，一面到这里寄托希望，可怜呵，在这香烟骗局里求取安慰的祖先们。威武的帝王也曾到这里磕头，他作何感想呢？他又多了一件愚弄民众的法宝。',
+                    '千山佛道相杂。寺观几乎都有门联，无非是歌佛颂道，或是讲着故作玄奥的含糊人生哲学。还有佛家的偈语，其实是模棱两可的晦涩词句。清代乾隆进士王尔烈多处题字，褒扬佛道，也为千山增添了几分灰色的微光。',
+                    '求佛问道，实在荒唐。人生的路要自己去走，幸福要自己去创造，冥冥之中没有主宰，命运的主人只能是我们自己。',
+                    '山间的草木、奇石、溪流都引人入胜，但我们没有久久留连，选择了新的攀登目标——仙人台。',
+                    '路，一步一坎，很快便气喘吁吁，汗流浃背了。忽然，眼前豁然开朗，心神甫定，不由一阵狂喜，我站在了千山最高处仙人台。眼前，石上刻着莲花上的佛，倨傲地审视着来客，它曾经指引超凡脱俗的灵魂接受悬崖绝壁的诱惑，升仙涅槃而去。我不愿多想，侧身倚定栏杆，深深体会登高远望带来的喜悦。没有什么遮挡视线，一切尽收眼底，远处峰峦起伏，雾霭飘忽处，绿林时隐时现，微微清风使人快慰。我深深吸了口气，我要高唱，我要呼喊，可我还是沉默了。我愿意置身于这静谧之中，壮丽的景色使我陶醉。不必说“一览众山小”的自豪，不必说“宠辱皆忘”的感觉，更不必说“先天下之忧而忧，后天下之乐而乐”的胸怀，我注意到那仅表现出一点绿色的小草的生命，它的价值，它的无声的摇曳，它默默地绿了群山，绿了世界，用它青春的色彩净化人的心灵。啊，千山，我敬爱你的广阔雄伟，我珍惜你给予现代人的启迪，我景仰你小草光辉的生命。'
+                ]
+            },
+            {
+                id: 'erguoqiao',
+                title: '二过桥',
+                author: '仇方迎',
+                tocPage: '36',
+                pageRange: '36 — 38',
+                paragraphs: [
+                    '二道江上面有三座桥，近处是老铁路桥，稍远是新铁路桥，最远是公路桥。我和李君沿江漫游，想到对面山上去。',
+                    '我说：“趟水吧！”',
+                    '李说：“别。水齐大腿根儿，流速也很急。”',
+                    '于是第一座桥就横在我们的头顶上。',
+                    '我说：“过桥吧！”',
+                    '李说：“别。这桥太危险，好象卡桑德拉大桥。”',
+                    '于是第二座桥又来到了我们的面前。',
+                    '“过吧！”我们一起说。',
+                    '这桥足有百米开外。铁轨下横伏着根根枕木，两侧是很窄的人行道，边上站立着一米多高的铁栏杆。伸头往下看，真有些胆寒。走到桥中心，我忽然想起了那个过桥的智力测验。守桥的老头儿未免昏聩；人们略施小计就能蒙混过关。要是这桥也不让过，守桥的再换成小伙子呢？',
+                    '轰隆隆！一列客车从后面飞快赶来。整座桥都在颤，包括我们俩，还有两颗心。我们忙跑进“安全岛”。火车的排气阀打开了，咔咔地排泄出强劲的白汽。糟糕，喷过来多狼狈！笔挺的裤，洁白的衣……也许气浪会把我们推下江呢！快抓住栏杆，任轰轰的车轮隆隆驶过。火车象雷霆震怒，呼啸着，卷起风，扯动着衣襟，吹乱了头发，我们象可怜的鸟儿抓住树枝，在寒风中瑟瑟发抖……',
+                    '“不准过桥！”临近桥头时，果然有个持枪的小伙喊着走来。不过他没让我们回去，听完了“下次不准”的口谕，我们就上山了。',
+                    '说什么呢？“仁者爱山，智者乐水”，八字足矣。你爱山呢，你爱水呢？山真好，是生物的乐园；水真好，是生命的摇篮；长江呵，黄河呵，哺育了中华民族的祖先……山上的野玫瑰开了，采它可别扎了手；心上的姑娘来了，爱她可别伤她心……',
+                    '“哎，快看这小虫！”',
+                    '多逗啊！圆圆的身子，黑黑的壳，长长的脖子，脑袋小极了，好象一门山炮，趴在灌木叶上一动不动。这模样真少见，李君决心捕获它。小枝弯过来，轻些，再轻些，哟，真狡猾，没等伸手它就一滑，溜到下面去了。浓郁的枝叶遮掩的，是一壁陡峭的悬崖，到哪儿去找呢？',
+                    '李君认识好些植物，名目繁多。他说了，我听了，又忘了。可记住一种，叫铁线蕨。对称的叶象鸟羽，又象蜻蜓翼。茎象铁线，最有趣：向阳一面呈黑色，背阴一面紫红色，形象瘦劲而鲜明，我摘一枚做书签。',
+                    '山上的景致看不够，然而终于下山了。公路桥太远，新桥又“下次不准”，就是这老桥！',
+                    '这桥早就废弃了，铁轨狼藉，杂草丛生，锈蚀的钢板卷翘着，人行道上的水泥板若断若连，说不定哪一脚就会踩翻。你敢跨足吗？桥在晃，身在扭，手在摇，心在颤——只有桥下的水静静地流着，全不管嗓眼儿的心砰砰蹦跳……',
+                    '反正我们胜利通过了那新桥，又勇敢地跨过了这老桥！'
+                ]
+            },
+            {
+                id: 'bianhou',
+                title: '编后',
+                author: '编者',
+                tocPage: '38',
+                pageRange: '编后页',
+                paragraphs: [
+                    '在学校、处工会的热情支持下，经过同志们的辛勤努力，《秋果》终于在深秋和大家见面了。',
+                    '由于时间仓促，水平有限，《秋果》在编辑、刻印过程中，多有遗漏和不妥之处。好在《秋果》是为参加“一分钟散文”竞品的同志编印的纪念册，是一份发给竞品者的征求意见稿。文中的不少缺点、毛病已经看出，也没有改。其目的就是为了让它作为一份原始记录奉献给参加者惠存，作为一份原始文稿任其批改，并请将批改意见转给编者，在适当的时候，组织讨论、研究，以利于教学水平的提高。',
+                    '《秋果》是编完了，然而编者编后的心情是复杂的。这里谨要表达的是，敬请各位同志不吝赐教，以为自励自勉。',
+                    '编者  一九八三年十一月九日'
+                ]
+            }
+        ];
+
+        let currentArticleIdx = 0;
+        const allCloudComments = {}; // 按 articleId 分组缓存所有云端留言
+        let currentUser = null;
+        let db = null;
+        let auth = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'qiuguo-1983-magazine';
+
+        // 动态加载云端同步模块并建立实时监听
+        async function initCloudStorage() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    updateCloudBadge('离线浏览模式', false);
+                    renderCurrentCommentsView();
+                    return;
+                }
+
+                const [
+                    { initializeApp },
+                    { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged },
+                    { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot }
+                ] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+
+                // 挂载 Firestore 方法供发布与删除函数调用
+                window._fsOps = { collection, addDoc, deleteDoc, doc };
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // 优先使用自定义令牌登录，否则匿名登录
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                });
+
+                if (!currentUser) return;
+
+                // 监听公共留言集合（严格遵循 /artifacts/{appId}/public/data/{collectionName} 路径）
+                const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'qiuguo_comments');
+                onSnapshot(
+                    commentsRef,
+                    (snapshot) => {
+                        Object.keys(allCloudComments).forEach(k => delete allCloudComments[k]);
+
+                        snapshot.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            const artId = data.articleId || 'xu';
+                            if (!allCloudComments[artId]) {
+                                allCloudComments[artId] = [];
+                            }
+                            allCloudComments[artId].push({
+                                docId: docSnap.id,
+                                author: data.author || '热心读者',
+                                content: data.content || '',
+                                time: data.time || '',
+                                createdAt: data.createdAt || 0,
+                                uid: data.uid || ''
+                            });
+                        });
+
+                        // 按发表时间倒序排列（最新在最前）
+                        Object.keys(allCloudComments).forEach((artId) => {
+                            allCloudComments[artId].sort((a, b) => b.createdAt - a.createdAt);
+                        });
+
+                        updateCloudBadge('云端永久留存 · 已同步', true);
+                        renderCurrentCommentsView();
+                    },
+                    (error) => {
+                        console.error('留言同步失败:', error);
+                        updateCloudBadge('连接中断', false);
+                        renderCurrentCommentsView();
+                    }
+                );
+            } catch (err) {
+                console.error('初始化存储异常:', err);
+                updateCloudBadge('暂未连接云端', false);
+                renderCurrentCommentsView();
+            }
+        }
+
+        // 更新云端状态徽章
+        function updateCloudBadge(text, isOnline) {
+            const badge = document.getElementById('cloud-status');
+            if (!badge) return;
+            badge.textContent = text;
+            badge.className = isOnline
+                ? 'text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200'
+                : 'text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200';
+        }
+
+        // 格式化当前时间
+        function formatNowTime() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${y}-${m}-${d} ${hh}:${mm}`;
+        }
+
+        // 轻提示框
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        // HTML 转义防止 XSS
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // 视图切换导航函数
+        window.navigateTo = function(viewName) {
+            const views = ['cover', 'toc', 'reader', 'postscript'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (el) {
+                    if (v === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+                if (navBtn) {
+                    if (v === viewName) {
+                        navBtn.classList.add('bg-paper-blue', 'text-white', 'shadow-sm');
+                        navBtn.classList.remove('text-stone-700', 'hover:bg-paper-dark/60');
+                    } else {
+                        navBtn.classList.remove('bg-paper-blue', 'text-white', 'shadow-sm');
+                        navBtn.classList.add('text-stone-700', 'hover:bg-paper-dark/60');
+                    }
+                }
+            });
+
+            if (viewName === 'toc') {
+                renderTOC();
+            } else if (viewName === 'reader') {
+                renderArticle(currentArticleIdx);
+            } else if (viewName === 'postscript') {
+                renderPostscriptComments();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // 渲染目录列表
+        function renderTOC() {
+            const tocList = document.getElementById('toc-list');
+            if (!tocList) return;
+            tocList.innerHTML = MAGAZINE_DATA.map((item, idx) => `
+                <li onclick="openArticleByIndex(${idx})"
+                    class="group flex items-baseline justify-between py-1.5 px-2.5 rounded-lg hover:bg-paper-dark/55 cursor-pointer transition">
+                    <span class="font-medium text-paper-ink group-hover:text-paper-blue transition shrink-0">${escapeHTML(item.title)}</span>
+                    <span class="toc-dots"></span>
+                    <span class="text-sm text-paper-muted mr-3 shrink-0">${escapeHTML(item.author)}</span>
+                    <span class="text-sm font-sans text-stone-600 shrink-0">(${escapeHTML(item.tocPage)})</span>
+                </li>
+            `).join('');
+        }
+
+        // 打开指定索引的文章
+        window.openArticleByIndex = function(idx) {
+            if (idx < 0 || idx >= MAGAZINE_DATA.length) return;
+            currentArticleIdx = idx;
+            navigateTo('reader');
+        };
+
+        // 上一篇
+        window.prevArticle = function() {
+            if (currentArticleIdx > 0) {
+                openArticleByIndex(currentArticleIdx - 1);
+            }
+        };
+
+        // 下一篇
+        window.nextArticle = function() {
+            if (currentArticleIdx < MAGAZINE_DATA.length - 1) {
+                openArticleByIndex(currentArticleIdx + 1);
+            }
+        };
+
+        // 渲染单篇文章 A4 正文
+        function renderArticle(idx) {
+            const article = MAGAZINE_DATA[idx];
+            if (!article) return;
+
+            const container = document.getElementById('a4-article-container');
+            if (container) {
+                const parasHtml = article.paragraphs
+                    .map(p => `<p class="indent-8">${escapeHTML(p)}</p>`)
+                    .join('');
+
+                container.innerHTML = `
+                    <article class="a4-sheet rounded-lg p-7 sm:p-14 pl-11 sm:pl-20">
+                        <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-1.5 binding-holes opacity-75 pointer-events-none"></div>
+                        <div class="absolute left-8 sm:left-11 top-0 bottom-0 w-[1px] bg-stone-400/45 pointer-events-none"></div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-sans text-paper-muted border-b border-stone-300/80 pb-2.5 mb-8">
+                                <span>《秋果》· 一九八三年十一月汇编</span>
+                                <span>第 ${idx + 1} / ${MAGAZINE_DATA.length} 篇</span>
+                            </div>
+
+                            <header class="text-center mb-9">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-paper-ink tracking-[0.25em] mb-2.5">${escapeHTML(article.title)}</h2>
+                                <p class="text-sm sm:text-base text-paper-blue font-medium tracking-widest">${escapeHTML(article.author)}</p>
+                            </header>
+
+                            <div contenteditable="false" id="article-body-editable" spellcheck="false"
+                                class="space-y-5 text-base sm:text-[17.5px] leading-[2] text-justify text-paper-ink px-1 py-1">
+                                ${parasHtml}
+                            </div>
+                        </div>
+
+                        <footer class="mt-12 pt-4 border-t border-stone-300/60 text-center text-xs text-stone-600 tracking-[0.35em]">
+                            — ${escapeHTML(article.pageRange)} —
+                        </footer>
+                    </article>
+                `;
+            }
+
+            // 更新翻页按钮状态
+            const isFirst = idx === 0;
+            const isLast = idx === MAGAZINE_DATA.length - 1;
+            ['btn-prev', 'btn-prev-bottom'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.disabled = isFirst;
+            });
+            ['btn-next', 'btn-next-bottom'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.disabled = isLast;
+            });
+
+            renderComments(article.id);
+        }
+
+        // 渲染文章留言列表
+        function renderComments(articleId) {
+            const listEl = document.getElementById('comment-list');
+            const countEl = document.getElementById('comment-count');
+            if (!listEl || !countEl) return;
+
+            const comments = allCloudComments[articleId] || [];
+            countEl.textContent = `共 ${comments.length} 条留言`;
+
+            if (comments.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 text-xs sm:text-sm text-paper-muted bg-paper-sheet/50 rounded-lg border border-dashed border-stone-300">
+                        暂无留言，欢迎写下您对本篇散文的品评或回忆！
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = comments.map(c => `
+                <div class="bg-white/90 rounded-lg border border-stone-200 p-3.5 sm:p-4 shadow-2xs">
+                    <div class="flex items-center justify-between text-xs text-paper-muted mb-1.5">
+                        <span class="font-medium text-paper-blue">${escapeHTML(c.author)}</span>
+                        <div class="flex items-center space-x-2.5">
+                            <span>${escapeHTML(c.time)}</span>
+                            ${c.docId ? `<button onclick="deleteComment('${c.docId}')" class="text-stone-400 hover:text-paper-red transition">删除</button>` : ''}
+                        </div>
+                    </div>
+                    <p class="text-sm text-paper-ink leading-relaxed break-words">${escapeHTML(c.content)}</p>
+                </div>
+            `).join('');
+        }
+
+        // 渲染后记留言列表
+        function renderPostscriptComments() {
+            const listEl = document.getElementById('postscript-comment-list');
+            const countEl = document.getElementById('postscript-comment-count');
+            if (!listEl || !countEl) return;
+
+            const comments = allCloudComments['postscript'] || [];
+            countEl.textContent = `共 ${comments.length} 条留言`;
+
+            if (comments.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 text-xs sm:text-sm text-paper-muted bg-paper-sheet/50 rounded-lg border border-dashed border-stone-300">
+                        暂无留言，欢迎写下您对《秋果》往事的回忆或寄语！
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = comments.map(c => `
+                <div class="bg-white/90 rounded-lg border border-stone-200 p-3.5 sm:p-4 shadow-2xs">
+                    <div class="flex items-center justify-between text-xs text-paper-muted mb-1.5">
+                        <span class="font-medium text-paper-blue">${escapeHTML(c.author)}</span>
+                        <div class="flex items-center space-x-2.5">
+                            <span>${escapeHTML(c.time)}</span>
+                            ${c.docId ? `<button onclick="deletePostscriptComment('${c.docId}')" class="text-stone-400 hover:text-paper-red transition">删除</button>` : ''}
+                        </div>
+                    </div>
+                    <p class="text-sm text-paper-ink leading-relaxed break-words">${escapeHTML(c.content)}</p>
+                </div>
+            `).join('');
+        }
+
+        // 根据当前停留视图刷新对应留言区
+        function renderCurrentCommentsView() {
+            const readerView = document.getElementById('view-reader');
+            const postscriptView = document.getElementById('view-postscript');
+            if (readerView && !readerView.classList.contains('hidden')) {
+                const article = MAGAZINE_DATA[currentArticleIdx];
+                if (article) renderComments(article.id);
+            }
+            if (postscriptView && !postscriptView.classList.contains('hidden')) {
+                renderPostscriptComments();
+            }
+        }
+
+        // 发布文章新留言（写入云端数据库）
+        window.submitComment = async function() {
+            const article = MAGAZINE_DATA[currentArticleIdx];
+            const authorInput = document.getElementById('comment-author');
+            const contentInput = document.getElementById('comment-input');
+
+            const content = contentInput.value.trim();
+            if (!content) {
+                showToast('请先输入留言内容');
+                contentInput.focus();
+                return;
+            }
+
+            const author = authorInput.value.trim() || '热心读者';
+            const timeStr = formatNowTime();
+
+            if (db && currentUser && window._fsOps) {
+                try {
+                    contentInput.disabled = true;
+                    const { collection, addDoc } = window._fsOps;
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'qiuguo_comments');
+                    await addDoc(commentsRef, {
+                        articleId: article.id,
+                        author,
+                        content,
+                        time: timeStr,
+                        createdAt: Date.now(),
+                        uid: currentUser.uid
+                    });
+                    contentInput.value = '';
+                    showToast('留言已永久保存至云端');
+                } catch (err) {
+                    console.error('发布留言失败:', err);
+                    showToast('留言保存失败，请稍后重试');
+                } finally {
+                    contentInput.disabled = false;
+                    contentInput.focus();
+                }
+            } else {
+                if (!allCloudComments[article.id]) allCloudComments[article.id] = [];
+                allCloudComments[article.id].unshift({ author, content, time: timeStr, createdAt: Date.now() });
+                contentInput.value = '';
+                renderComments(article.id);
+                showToast('已发布（当前为离线临时预览）');
+            }
+        };
+
+        // 删除指定文章留言
+        window.deleteComment = async function(docId) {
+            if (!db || !currentUser || !docId || !window._fsOps) return;
+            try {
+                const { doc, deleteDoc } = window._fsOps;
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'qiuguo_comments', docId);
+                await deleteDoc(docRef);
+                showToast('已从云端删除该条留言');
+            } catch (err) {
+                console.error('删除留言失败:', err);
+                showToast('删除失败，请稍后重试');
+            }
+        };
+// ... existing code ... -->
+        // 发布后记新留言（写入云端数据库）
+        window.submitPostscriptComment = async function() {
+            const authorInput = document.getElementById('postscript-comment-author');
+            const contentInput = document.getElementById('postscript-comment-input');
+
+            const content = contentInput.value.trim();
+            if (!content) {
+                showToast('请先输入留言内容');
+                contentInput.focus();
+                return;
+            }
+
+            const author = authorInput.value.trim() || '热心读者';
+            const timeStr = formatNowTime();
+
+            if (db && currentUser && window._fsOps) {
+                try {
+                    contentInput.disabled = true;
+                    const { collection, addDoc } = window._fsOps;
+                    const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'qiuguo_comments');
+                    await addDoc(commentsRef, {
+                        articleId: 'postscript',
+                        author,
+                        content,
+                        time: timeStr,
+                        createdAt: Date.now(),
+                        uid: currentUser.uid
+                    });
+                    contentInput.value = '';
+                    showToast('留言已永久保存至云端');
+                } catch (err) {
+                    console.error('发布后记留言失败:', err);
+                    showToast('留言保存失败，请稍后重试');
+                } finally {
+                    contentInput.disabled = false;
+                    contentInput.focus();
+                }
+            } else {
+                if (!allCloudComments['postscript']) allCloudComments['postscript'] = [];
+                allCloudComments['postscript'].unshift({ author, content, time: timeStr, createdAt: Date.now() });
+                contentInput.value = '';
+                renderPostscriptComments();
+                showToast('已发布（当前为离线临时预览）');
+            }
+        };
+
+        // 删除后记指定留言
+        window.deletePostscriptComment = async function(docId) {
+            if (!db || !currentUser || !docId || !window._fsOps) return;
+            try {
+                const { doc, deleteDoc } = window._fsOps;
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'qiuguo_comments', docId);
+                await deleteDoc(docRef);
+                showToast('已从云端删除该条留言');
+            } catch (err) {
+                console.error('删除后记留言失败:', err);
+                showToast('删除失败，请稍后重试');
+            }
+        };
+
+        
+        // ==================== PWA 安装、离线缓存与移动端手势增强 ====================
+        let deferredPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('btn-install-pwa');
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            const installBtn = document.getElementById('btn-install-pwa');
+            if (installBtn) installBtn.classList.add('hidden');
+            showToast('《秋果》已成功添加到手机桌面');
+        });
+
+        window.triggerPwaInstall = async function() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredPrompt = null;
+                }
+            } else {
+                // iOS Safari 或不支持自动弹窗的浏览器提示
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                if (isIOS) {
+                    alert('苹果手机安装方法：\n1. 点击底部浏览器工具栏的「分享」图标（方框向上箭头）\n2. 向下滑动菜单，点击「添加到主屏幕」\n3. 点击右上角「添加」即可像原生 APP 一样使用！');
+                } else {
+                    alert('添加到手机桌面方法：\n请点击浏览器右上角菜单（⋮ 或 ⋯），选择「添加到主屏幕」或「安装应用」即可。');
+                }
+            }
+        };
+
+        // 如果在 iOS Safari 且尚未处于独立全屏模式，显示“安装到桌面”提示按钮
+        (function checkIOSInstallHint() {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isIOS && !isStandalone) {
+                const installBtn = document.getElementById('btn-install-pwa');
+                if (installBtn) installBtn.classList.remove('hidden');
+            }
+        })();
+
+        // 正文批注模式切换（防止手机阅读时误触弹出软键盘）
+        window.toggleEditMode = function() {
+            const bodyEl = document.getElementById('article-body-editable');
+            const btnEl = document.getElementById('btn-edit-mode');
+            if (!bodyEl || !btnEl) return;
+            const isEditable = bodyEl.getAttribute('contenteditable') === 'true';
+            if (isEditable) {
+                bodyEl.setAttribute('contenteditable', 'false');
+                btnEl.classList.remove('bg-paper-blue', 'text-white', 'border-paper-blue');
+                btnEl.textContent = '批注';
+                showToast('已退出正文批注模式');
+            } else {
+                bodyEl.setAttribute('contenteditable', 'true');
+                btnEl.classList.add('bg-paper-blue', 'text-white', 'border-paper-blue');
+                btnEl.textContent = '完成批注';
+                bodyEl.focus();
+                showToast('已开启批注，点击正文任意处可编辑');
+            }
+        };
+
+        // 移动端左右滑动切换上一篇/下一篇
+        (function initSwipeNavigation() {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            const readerSection = document.getElementById('view-reader');
+            if (!readerSection) return;
+
+            readerSection.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            readerSection.addEventListener('touchend', (e) => {
+                const bodyEl = document.getElementById('article-body-editable');
+                if (bodyEl && bodyEl.getAttribute('contenteditable') === 'true') return;
+                if (e.changedTouches.length !== 1) return;
+
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+                // 水平滑动距离大于 75px 且明显大于垂直滑动，避免上下滚动误触
+                if (Math.abs(deltaX) > 75 && Math.abs(deltaX) > Math.abs(deltaY) * 1.8) {
+                    if (deltaX < 0) {
+                        nextArticle();
+                    } else {
+                        prevArticle();
+                    }
+                }
+            }, { passive: true });
+        })();
+
+        // 注册离线 Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('《秋果》PWA 离线服务已就绪'))
+                    .catch(err => console.warn('Service Worker 注册跳过（本地 file:// 协议不支持，需通过 HTTPS 或 localhost 访问）:', err));
+            });
+        }
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTOC();
+            navigateTo('cover');
+            initCloudStorage();
+        });
+    </script>
+</body>
+</html>

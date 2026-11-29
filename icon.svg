@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#F6F1E3"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="#B83B3B" stroke-width="8" stroke-dasharray="16 8"/>
+  <circle cx="150" cy="160" r="46" fill="#B83B3B" fill-opacity="0.18" stroke="#B83B3B" stroke-width="4"/>
+  <circle cx="195" cy="330" r="62" fill="#B83B3B" fill-opacity="0.18" stroke="#B83B3B" stroke-width="4"/>
+  <text x="330" y="235" font-family="serif" font-size="145" font-weight="bold" fill="none" stroke="#1E4E79" stroke-width="6" text-anchor="middle">秋</text>
+  <text x="330" y="395" font-family="serif" font-size="145" font-weight="bold" fill="none" stroke="#1E4E79" stroke-width="6" text-anchor="middle">果</text>
+</svg>

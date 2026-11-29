@@ -1,0 +1,30 @@
+{
+  "name": "《秋果》—— 一九八三年十一月汇编",
+  "short_name": "秋果1983",
+  "description": "语文组一九八三年十一月“一分钟散文”竞品油印纪念册 · 珍藏数字版",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EAE3D2",
+  "theme_color": "#FAF7EF",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
